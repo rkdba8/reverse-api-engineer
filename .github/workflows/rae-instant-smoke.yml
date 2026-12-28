@@ -22,6 +22,8 @@ jobs:
           python3 integrations/chatgpt-instant/action_catalog.py
           python3 -m py_compile integrations/chatgpt-instant/summarize_har.py
           node --check integrations/chatgpt-instant/worker.js
+          node --check integrations/chatgpt-instant/action_worker.js
+          node integrations/chatgpt-instant/test_action_mcp.mjs
           node --check integrations/chatgpt-instant/network_probe.js
           python3 - <<'PY'
           import json
