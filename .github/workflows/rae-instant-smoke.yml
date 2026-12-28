@@ -19,6 +19,7 @@ jobs:
         run: |
           python3 integrations/chatgpt-instant/test_summarize_har.py
           python3 integrations/chatgpt-instant/fixture_client.py
+          python3 integrations/chatgpt-instant/action_catalog.py
           python3 -m py_compile integrations/chatgpt-instant/summarize_har.py
           node --check integrations/chatgpt-instant/worker.js
           node --check integrations/chatgpt-instant/network_probe.js
