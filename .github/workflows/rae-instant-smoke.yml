@@ -1,0 +1,31 @@
+name: RAE Instant smoke
+on:
+  push:
+    branches: [chatgpt-instant]
+    paths:
+      - 'integrations/chatgpt-instant/**'
+      - '.github/workflows/rae-instant-smoke.yml'
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate integration
+        run: |
+          python3 -m py_compile integrations/chatgpt-instant/summarize_har.py
+          node --check integrations/chatgpt-instant/worker.js
+          node --check integrations/chatgpt-instant/network_probe.js
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path('integrations/chatgpt-instant/network_probe_result.json')
+          result = json.loads(p.read_text())
+          assert result['success'] is True
+          assert any(e['url'].endswith('/api/products') and e['status']==200 for e in result['events'])
+          print('Recorded capture fixture validated')
+          PY
