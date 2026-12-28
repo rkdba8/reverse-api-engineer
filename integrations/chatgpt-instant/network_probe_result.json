@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-28",
+  "transport": "Cloudflare connector",
+  "fixture": "Playwright intercepted synthetic responses; no external site",
+  "success": true,
+  "events": [
+    {
+      "url": "https://rae-fixture.example/",
+      "status": 200
+    },
+    {
+      "url": "https://rae-fixture.example/api/products",
+      "status": 200
+    }
+  ],
+  "body": [
+    {
+      "id": 1,
+      "price": 42
+    }
+  ],
+  "limitations": [
+    "No persistent session tested",
+    "No custom MCP browser integration",
+    "No billing verification"
+  ]
+}
